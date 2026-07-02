@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>本の紹介 - 13作品ライブラリ</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', 'Hiragino Sans', 'Meiryo', system-ui, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.7;
+        }
+        
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 0 2.5rem;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+        }
+        
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 1rem;
+        }
+        
+        .logo-icon { font-size: 3.2rem; }
+        .logo-text { font-size: 2.8rem; font-weight: 700; }
+        
+        .subtitle {
+            font-size: 1.35rem;
+            opacity: 0.9;
+            margin-bottom: 2.5rem;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .nav-buttons a {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            min-width: 180px;
+        }
+        
+        .btn-summary {
+            background: #e74c3c;
+            color: white;
+        }
+        .btn-summary:hover { background: #c0392b; transform: translateY(-3px); }
+        
+        .btn-buy {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        .btn-buy:hover { background: rgba(255,255,255,0.25); }
+
+        .container {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 20px;
+        }
+        
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .book-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: all 0.4s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .book-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+        
+        .book-info {
+            padding: 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .book-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+        
+        .book-author {
+            font-size: 1.1rem;
+            color: #e74c3c;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+        }
+        
+        .book-description {
+            font-size: 0.98rem;
+            color: #555;
+            flex: 1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            color: #666;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">📚</span>
+                <div class="logo-text">本の紹介</div>
+            </div>
+            <p class="subtitle">おすすめ作品集</p>
+            
+            <div class="nav-buttons">
+                <a href="#" class="btn-summary">あらすじ紹介</a>
+                <a href="ticket.html" class="btn-buy">購入リンク</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="books-grid" id="booksGrid"></div>
+    </div>
+
+    <footer>
+        <!-- ここを削除しました -->
+    </footer>
+
+    <script>
+        const books = [
+            { title: "すべてがFになる", author: "森博嗣", description: "孤島の研究所で天才工学博士が密室状態の中で殺害される。大学助教授の犀川創平と学生の西之園萌絵が、不可解な事件の謎と犯人の心理に迫る本格ミステリ。" },
+            { title: "ハサミ男", author: "殊能将之", description: "少女ばかりを狙う連続殺人犯「ハサミ男」。次の標的を探していた犯人は、自分より先に少女が殺されたことを知り、事件を追ううちに驚愕の真相へたどり着く。" },
+            { title: "虐殺器官", author: "伊藤計劃", description: "テロが激化した近未来。各地の虐殺事件の背後にいる謎の男ジョン・ポールを追う情報軍人クラヴィス。人間の暴力性と言語の関係を描くSF小説。" },
+            { title: "幻夜", author: "東野圭吾", description: "大震災の混乱の中で出会った雅也と美冬。雅也は美冬に惹かれ人生を捧げるが、彼女の周囲では不可解な事件が続く。欲望と秘密に満ちた長編サスペンス。" },
+            { title: "幸せの書", author: "泡坂妻夫", description: "宗教団体を舞台にした奇妙な物語。信者たちの人間模様と謎が描かれるが、読者自身が仕掛けの一部となる大胆なトリックが特徴の異色ミステリ作品。" },
+            { title: "獣の奏者", author: "上橋菜穂子", description: "獣を操る力を持つ少女エリンが、王国を支える巨大な獣たちと関わりながら成長していく。命や権力、人と自然の関係を描いた壮大なファンタジー。" },
+            { title: "Another", author: "綾辻行人", description: "転校生の榊原恒一は、クラスで存在を無視される少女・見崎鳴と出会う。その後、クラスメイトたちに次々と死が訪れ、恐ろしい秘密が明らかになる。" },
+            { title: "The Fault in Our Stars", author: "John Green", description: "甲状腺がんを患う少女ヘイゼルは、がん患者の集まりでガスと出会う。二人は惹かれ合いながら限られた時間を生き、愛と喪失の意味を見つめていく。" },
+            { title: "春期限定いちごタルト事件", author: "米澤穂信", description: "「小市民」を目指す高校生の小鳩常悟朗と小佐内ゆき。平穏な日常を望む二人だが、学園で起こる些細な謎や事件に巻き込まれ、推理を繰り広げる。" },
+            { title: "勝手に震えてろ", author: "綿矢りさ", description: "恋愛経験のない26歳のヨシカは、長年片思いする同級生と自分に好意を寄せる男性の間で揺れ動く。妄想と現実が交錯する恋愛小説。" },
+            { title: "夜は短し歩けよ乙女", author: "森見登美彦", description: "京都を舞台に、「黒髪の乙女」に恋する先輩が彼女を追いかけ続ける。奇想天外な出来事が連鎖する一夜を通して描かれる青春ファンタジー。" },
+            { title: "流浪の月", author: "凪良ゆう", description: "少女時代に誘拐事件の被害者とされた更紗と、誘拐犯と報じられた文。再会した二人は世間の偏見に苦しみながらも、自分たちの居場所を探していく。" },
+            { title: "冷たい校舎の時は止まる", author: "辻村深月", description: "雪の日、学校に閉じ込められた高校生たち。誰か一人の存在だけが思い出せない状況の中、自殺した生徒は誰なのかを巡って過去と心の傷が明かされる。" }
+        ];
+
+        function createBookCard(book) {
+            const card = document.createElement('div');
+            card.className = 'book-card';
+            
+            card.innerHTML = `
+                <div class="book-info">
+                    <div class="book-title">${book.title}</div>
+                    <div class="book-author">${book.author}</div>
+                    <div class="book-description">${book.description}</div>
+                </div>
+            `;
+            return card;
+        }
+
+        function renderBooks() {
+            const grid = document.getElementById('booksGrid');
+            grid.innerHTML = '';
+            books.forEach(book => grid.appendChild(createBookCard(book)));
+        }
+
+        window.onload = renderBooks;
+    </script>
+</body>
+</html>

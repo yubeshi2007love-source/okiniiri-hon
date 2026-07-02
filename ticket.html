@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>購入リンク - 本の紹介</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', 'Hiragino Sans', 'Meiryo', system-ui, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.7;
+        }
+        
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 0 2.5rem;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 0.8rem;
+        }
+        
+        .logo-icon { font-size: 3.2rem; }
+        .logo-text { font-size: 2.8rem; font-weight: 700; }
+        
+        .subtitle {
+            font-size: 1.35rem;
+            opacity: 0.9;
+            margin-bottom: 2.5rem;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .nav-buttons a {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            min-width: 180px;
+        }
+        
+        .btn-summary {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        .btn-summary:hover {
+            background: rgba(255,255,255,0.25);
+        }
+        
+        .btn-buy {
+            background: #e74c3c;
+            color: white;
+        }
+        .btn-buy:hover {
+            background: #c0392b;
+            transform: translateY(-3px);
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 4rem auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+        
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            margin-top: 2rem;
+        }
+        
+        .buttons a {
+            display: block;
+            padding: 18px 30px;
+            border-radius: 12px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            text-decoration: none;
+            color: white;
+            background: #0071e3;
+            transition: all 0.3s;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+        
+        .buttons a:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+            background: #0058b0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <span class="logo-icon">📚</span>
+            <div class="logo-text">本の紹介</div>
+        </div>
+        <p class="subtitle">おすすめ作品集</p>
+        
+        <div class="nav-buttons">
+            <a href="index.html" class="btn-summary">あらすじ紹介</a>
+            <a href="#" class="btn-buy">購入リンク</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="buttons">
+            <a href="https://www.amazon.co.jp/" target="_blank">Amazonで購入する</a>
+            <a href="https://books.rakuten.co.jp/" target="_blank">楽天ブックスで購入する</a>
+            <a href="https://www.kinokuniya.co.jp/" target="_blank">紀伊國屋書店で探す</a>
+        </div>
+    </div>
+</body>
+</html>
